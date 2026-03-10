@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily arXiv Audio Radar</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">arXiv Daily Radar</p>
+          <h1>每天上班前看一眼音频方向新论文</h1>
+          <p class="hero-copy">
+            聚合 <code>cs.SD</code> 和 <code>eess.AS</code> 当天的新论文，显示标题、摘要，并支持可选中文翻译。
+          </p>
+        </div>
+        <div class="control-panel">
+          <label class="control">
+            <span>日期</span>
+            <input id="date-input" type="date" />
+          </label>
+          <div class="control-row">
+            <button id="refresh-button" class="primary-button">刷新</button>
+            <button id="translate-all-button" class="secondary-button">翻译全部摘要</button>
+          </div>
+          <p id="translation-hint" class="hint"></p>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-label">总论文数</span>
+          <strong id="total-count">-</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Sound</span>
+          <strong id="sound-count">-</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Audio and Speech Processing</span>
+          <strong id="as-count">-</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">时区</span>
+          <strong id="timezone-value">-</strong>
+        </article>
+      </section>
+
+      <section class="content-header">
+        <div>
+          <h2 id="result-title">最近更新</h2>
+          <p id="result-subtitle" class="muted">加载中...</p>
+        </div>
+        <p id="status-text" class="status-text"></p>
+      </section>
+
+      <section id="debug-panel" class="debug-panel hidden"></section>
+
+      <main id="papers-container" class="papers-container"></main>
+    </div>
+
+    <template id="paper-template">
+      <article class="paper-card">
+        <div class="paper-head">
+          <div class="paper-meta"></div>
+          <a class="paper-link" target="_blank" rel="noreferrer">arXiv</a>
+        </div>
+        <h3 class="paper-title"></h3>
+        <p class="paper-authors"></p>
+        <div class="tag-list"></div>
+        <section class="abstract-block">
+          <h4>Abstract</h4>
+          <p class="paper-summary"></p>
+        </section>
+        <section class="translation-block hidden">
+          <div class="translation-head">
+            <h4>中文摘要</h4>
+            <button class="inline-button">翻译</button>
+          </div>
+          <p class="paper-translation"></p>
+        </section>
+      </article>
+    </template>
+
+    <template id="day-group-template">
+      <section class="day-group">
+        <div class="day-group-head">
+          <div>
+            <h3 class="day-group-title"></h3>
+            <p class="day-group-meta"></p>
+          </div>
+        </div>
+        <div class="day-group-papers papers-container"></div>
+      </section>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
